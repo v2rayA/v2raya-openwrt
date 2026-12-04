@@ -28,6 +28,8 @@ opkg feed of v2rayA for OpenWrt users.
 
 4. Install v2rayA and its dependencies
 
+   v2rayA 2.5.x requires a matching `v2raya-core`. A fresh install pulls it in automatically. When upgrading, update both packages together and check that `v2raya --version` and `v2raya_core version` report the same v2rayA release.
+
    ```sh
    opkg install v2raya
 
@@ -43,15 +45,17 @@ opkg feed of v2rayA for OpenWrt users.
      iptables-mod-tproxy \
      kmod-ipt-nat6
 
-   # Choose a core you'd like to use, v2ray or Xray
-   # If you have both installed, the latter is preferred by default
-   #
-   # Note from maintainer: due to broken tproxy support in v2ray, recommend using Xray instead
-   opkg install xray-core
-   # opkg install v2ray-core
-
-   # Optional
+   # Install before first start if the router cannot download geodata from GitHub.
    # opkg install v2fly-geoip v2fly-geosite
+   ```
+
+   If another package already provides `geoip.dat` and `geosite.dat` in `/usr/share/v2ray/`, reuse them instead of installing conflicting packages:
+
+   ```sh
+   mkdir -p /usr/share/v2raya
+   for file in geoip.dat geosite.dat; do
+     [ -s "/usr/share/v2ray/$file" ] && ln -s "../v2ray/$file" "/usr/share/v2raya/$file"
+   done
    ```
 
 ## How to use

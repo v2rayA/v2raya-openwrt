@@ -28,6 +28,8 @@
 
 4. 安装 v2rayA 及其依赖
 
+   v2rayA 2.5.x 需要同版本的 `v2raya-core`。首次安装时会自动安装该依赖。升级时请同时更新这两个软件包，并用 `v2raya --version` 和 `v2raya_core version` 确认二者的 v2rayA 版本一致。
+
    ```sh
    opkg install v2raya
 
@@ -43,15 +45,17 @@
      iptables-mod-tproxy \
      kmod-ipt-nat6
 
-   # 选择一个你喜欢的内核，v2ray 或 Xray
-   # 如果两个内核被同时安装，默认使用后者
-   #
-   # 维护者注：由于目前 v2ray 的透明代理支持欠佳，因此更推荐使用 Xray
-   opkg install xray-core
-   # opkg install v2ray-core
-
-   # 可选
+   # 如果路由器无法从 GitHub 下载地理数据，请在首次启动前安装
    # opkg install v2fly-geoip v2fly-geosite
+   ```
+
+   如果其他软件包已在 `/usr/share/v2ray/` 中提供 `geoip.dat` 和 `geosite.dat`，可以直接复用这两个文件，避免软件包冲突：
+
+   ```sh
+   mkdir -p /usr/share/v2raya
+   for file in geoip.dat geosite.dat; do
+     [ -s "/usr/share/v2ray/$file" ] && ln -s "../v2ray/$file" "/usr/share/v2raya/$file"
+   done
    ```
 
 ## 使用方法
