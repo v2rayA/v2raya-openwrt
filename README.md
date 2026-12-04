@@ -28,6 +28,8 @@ opkg feed of v2rayA for OpenWrt users.
 
 4. Install v2rayA and its dependencies
 
+   v2rayA 2.5.x requires a matching `v2raya-core`. A fresh install pulls it in automatically. When upgrading, update both packages together and check that `v2raya --version` and `v2raya_core version` report the same v2rayA release.
+
    ```sh
    opkg install v2raya
 

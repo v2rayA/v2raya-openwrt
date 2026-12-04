@@ -28,6 +28,8 @@
 
 4. 安装 v2rayA 及其依赖
 
+   v2rayA 2.5.x 需要同版本的 `v2raya-core`。首次安装时会自动安装该依赖。升级时请同时更新这两个软件包，并用 `v2raya --version` 和 `v2raya_core version` 确认二者的 v2rayA 版本一致。
+
    ```sh
    opkg install v2raya
 
