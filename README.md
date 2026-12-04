@@ -45,8 +45,17 @@ opkg feed of v2rayA for OpenWrt users.
      iptables-mod-tproxy \
      kmod-ipt-nat6
 
-   # Optional
+   # Install before first start if the router cannot download geodata from GitHub.
    # opkg install v2fly-geoip v2fly-geosite
+   ```
+
+   If another package already provides `geoip.dat` and `geosite.dat` in `/usr/share/v2ray/`, reuse them instead of installing conflicting packages:
+
+   ```sh
+   mkdir -p /usr/share/v2raya
+   for file in geoip.dat geosite.dat; do
+     [ -s "/usr/share/v2ray/$file" ] && ln -s "../v2ray/$file" "/usr/share/v2raya/$file"
+   done
    ```
 
 ## How to use

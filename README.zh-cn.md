@@ -45,8 +45,17 @@
      iptables-mod-tproxy \
      kmod-ipt-nat6
 
-   # 可选
+   # 如果路由器无法从 GitHub 下载地理数据，请在首次启动前安装
    # opkg install v2fly-geoip v2fly-geosite
+   ```
+
+   如果其他软件包已在 `/usr/share/v2ray/` 中提供 `geoip.dat` 和 `geosite.dat`，可以直接复用这两个文件，避免软件包冲突：
+
+   ```sh
+   mkdir -p /usr/share/v2raya
+   for file in geoip.dat geosite.dat; do
+     [ -s "/usr/share/v2ray/$file" ] && ln -s "../v2ray/$file" "/usr/share/v2raya/$file"
+   done
    ```
 
 ## 使用方法
